@@ -26,7 +26,7 @@ test('health reports the running commit', async () => {
   const response = await fetch(`${base}/health`);
   const body = await response.json();
   assert.equal(response.status, 200);
-  assert.equal(body.status, 'broken');
+  assert.equal(body.status, 'healthy');
   assert.equal(body.commit, 'abc1234');
 });
 
