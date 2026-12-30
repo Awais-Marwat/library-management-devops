@@ -22,7 +22,7 @@ jobs:
   publish:
     name: Publish to Docker Hub
     needs: ci
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       IMAGE: ${{ vars.DOCKER_IMAGE }}:actions-${{ github.sha }}
     steps:
@@ -43,7 +43,7 @@ jobs:
     if: >-
       ${{ !cancelled() && github.ref == 'refs/heads/main' &&
           (needs.publish.result == 'success' || inputs.restore_tag) }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     environment:
       name: production
       url: ${{ vars.APP_URL }}
