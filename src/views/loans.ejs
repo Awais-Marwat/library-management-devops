@@ -1,0 +1,33 @@
+<%- include('top') %>
+<form class="entry" method="post" action="/loans">
+  <label>Book
+    <select name="book_id" required>
+      <option value="">Choose a book</option>
+      <% for (const b of books) { %><option value="<%= b.id %>"<% if (b.available < 1) { %> disabled<% } %>><%= b.title %> (<%= b.available %> available)</option><% } %>
+    </select></label>
+  <label>Member
+    <select name="member_id" required>
+      <option value="">Choose a member</option>
+      <% for (const m of members) { %><option value="<%= m.id %>"><%= m.member_no %> <%= m.name %></option><% } %>
+    </select></label>
+  <button>Issue book</button>
+</form>
+<div class="scroll"><table>
+  <thead><tr><th>Book</th><th>Member</th><th>Issued</th><th>Due</th><th>Status</th></tr></thead>
+  <tbody>
+  <% for (const l of loans) { %>
+    <tr>
+      <td><%= l.title %></td><td><%= l.name %></td><td><%= l.issued_on %></td><td><%= l.due_on %></td>
+      <td class="status">
+        <% if (l.returned_on) { %>Returned <%= l.returned_on %>
+        <% } else { %>
+          <span class="<%= l.overdue ? 'late' : '' %>"><%= l.overdue ? 'Overdue' : 'On loan' %></span>
+          <form method="post" action="/loans/<%= l.id %>/return"><button class="quiet" aria-label="Return <%= l.title %>">Return</button></form>
+        <% } %>
+      </td>
+    </tr>
+  <% } %>
+  <% if (!loans.length) { %><tr><td colspan="5">No loans yet. Issue a book above.</td></tr><% } %>
+  </tbody>
+</table></div>
+<%- include('bottom') %>

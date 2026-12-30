@@ -1,0 +1,16 @@
+<%- include('top') %>
+<form class="entry" method="post" action="/members">
+  <label>Member number <input name="member_no" required maxlength="20"></label>
+  <label>Name <input name="name" required maxlength="120"></label>
+  <button>Add member</button>
+</form>
+<div class="scroll"><table>
+  <thead><tr><th>Member number</th><th>Name</th><th class="num">Books on loan</th></tr></thead>
+  <tbody>
+  <% for (const m of members) { %>
+    <tr><td><%= m.member_no %></td><td><%= m.name %></td><td class="num"><%= m.borrowed %></td></tr>
+  <% } %>
+  <% if (!members.length) { %><tr><td colspan="3">No members yet. Add the first one above.</td></tr><% } %>
+  </tbody>
+</table></div>
+<%- include('bottom') %>
