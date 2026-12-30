@@ -1,0 +1,19 @@
+# Runs on the Jenkins VM. Caddy gets a free HTTPS certificate for JENKINS_HOST.
+services:
+  jenkins:
+    build: .
+    restart: unless-stopped
+    group_add: ["${DOCKER_GID}"]
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    command: caddy reverse-proxy --from ${JENKINS_HOST} --to jenkins:8080
+    ports: ["80:80", "443:443"]
+    volumes:
+      - caddy_data:/data
+volumes:
+  jenkins_home:
+  caddy_data:
