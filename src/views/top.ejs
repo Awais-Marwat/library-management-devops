@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | Library Desk</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/">Library Desk</a>
+  <nav aria-label="Main">
+    <% for (const [href, label] of [['/', 'Dashboard'], ['/books', 'Books'], ['/members', 'Members'], ['/loans', 'Loans']]) { %>
+      <a href="<%= href %>"<% if (label === title) { %> aria-current="page"<% } %>><%= label %></a>
+    <% } %>
+  </nav>
+</header>
+<main>
+  <h1><%= title %></h1>
+  <% if (locals.problem) { %><p class="problem" role="alert"><%= problem %></p><% } %>
