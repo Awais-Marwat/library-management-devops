@@ -31,8 +31,11 @@ function createLibrary(db) {
   const ON_LOAN = '(SELECT COUNT(*) FROM loans l WHERE l.book_id = b.id AND l.returned_on IS NULL)';
 
   return {
-    listBooks() {
-      return db.prepare(`SELECT b.*, b.copies - ${ON_LOAN} AS available FROM books b ORDER BY b.title`).all();
+    // instr() treats the search text literally, so % and _ are not wildcards.
+    listBooks(search = '') {
+      return db.prepare(`
+        SELECT b.*, b.copies - ${ON_LOAN} AS available FROM books b
+        WHERE instr(lower(b.title || ' ' || b.author), lower(?)) > 0 ORDER BY b.title`).all(search);
     },
 
     addBook({ isbn, title, author, copies }) {
