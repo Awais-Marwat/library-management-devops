@@ -38,17 +38,19 @@ function createApp(db, { sha = 'local', builtBy = 'local', log = () => {} } = {}
 
   const pages = {
     '/': () => ['dashboard', { title: 'Dashboard', totals: library.totals() }],
-    '/books': () => ['books', { title: 'Books', books: library.listBooks() }],
+    '/books': (search) => ['books', { title: 'Books', search, books: library.listBooks(search) }],
     '/members': () => ['members', { title: 'Members', members: library.listMembers() }],
     '/loans': () => ['loans', {
       title: 'Loans', loans: library.listLoans(), books: library.listBooks(), members: library.listMembers(),
     }],
   };
-  const show = (res, page, problem = null) => {
-    const [view, data] = pages[page]();
+  const show = (res, page, problem = null, search = '') => {
+    const [view, data] = pages[page](search);
     res.status(problem ? 400 : 200).render(view, { ...data, problem });
   };
-  for (const page of Object.keys(pages)) app.get(page, (req, res) => show(res, page));
+  for (const page of Object.keys(pages)) {
+    app.get(page, (req, res) => show(res, page, null, String(req.query.q ?? '').trim().slice(0, 120)));
+  }
 
   // Run a change, then go back to the page. A broken rule is shown on the page instead.
   const change = (page, action) => (req, res) => {
