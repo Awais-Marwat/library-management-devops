@@ -1,0 +1,39 @@
+name: CI
+on:
+  pull_request:
+    branches: [main]
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Install, build, test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Build check
+        run: npm run check
+      - name: Run automated tests
+        run: npm test
+
+  image:
+    name: Docker image starts
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build the image and check the running container
+        run: |
+          docker build --build-arg GIT_SHA="$GITHUB_SHA" --build-arg BUILT_BY=CI -t library:test .
+          docker run -d --name library -p 8080:3000 library:test
+          VERIFY_TRIES=15 VERIFY_PAUSE=2 ./scripts/verify.sh http://localhost:8080 "$GITHUB_SHA"
+          docker logs library
+          docker stop library && docker rm library
