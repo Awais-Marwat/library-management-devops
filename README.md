@@ -58,3 +58,4 @@ Run `infra/create-azure.sh <owner>/<repository> <suffix>` in Azure Cloud Shell, 
 Copy the printed values into the GitHub repository variables and the Jenkins global variables.
 Add the Docker Hub token as the GitHub secret `DOCKERHUB_TOKEN` and as the Jenkins credential `dockerhub`.
 No password, key or token belongs in this repository.
+-end
