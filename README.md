@@ -37,7 +37,7 @@ With Docker:
 | --- | --- | --- |
 | `PORT` | `3000` | Port the application listens on |
 | `SEED_DEMO_DATA` | `true` | Fill an empty database with demo records |
-| `DATABASE_FILE` | `:memory:` | Path of the SQLite file |
+| `DATABASE_FILE` | `:memory:` | Path of the SQLite file 
 
 ## Pipelines
 
